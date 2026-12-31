@@ -10,24 +10,24 @@ const ACCOUNT = {
 // (docs/deeplinks.md). deeplink 가 있는 앱은 앱을 바로 연다 — 스킴은 출처가 있는 것만 쓰고, 없는 앱은 스토어를 거친다.
 const APPS = [
   {
-    id: 'toss', name: '토스', color: '#0064FF',
+    id: 'toss', name: '토스',
     ios: '839333328', android: 'viva.republica.toss',
     // 공식 문서 없음. 사용자 제공 후보 + 공개 예시와 형식 일치. 실기기 확인 전까지 실험적.
     deeplink: { scheme: 'supertoss', path: 'send',
       params: () => ({ bank: ACCOUNT.bankName, accountNo: digits(ACCOUNT.accountNo), origin: 'qr' }) },
   },
-  { id: 'kakaopay', name: '카카오페이', color: '#FFEB00', fg: '#191919', ios: '1464496236', android: 'com.kakaopay.app' },
-  { id: 'kakaobank', name: '카카오뱅크', color: '#FFE300', fg: '#191919', ios: '1258016944', android: 'com.kakaobank.channel',
+  { id: 'kakaopay', name: '카카오페이', ios: '1464496236', android: 'com.kakaopay.app' },
+  { id: 'kakaobank', name: '카카오뱅크', ios: '1258016944', android: 'com.kakaobank.channel',
     deeplink: { scheme: 'kakaobank', path: '', params: () => ({}) } },
-  { id: 'kb', name: 'KB국민은행', color: '#FFBC00', fg: '#3C3C3C', ios: '373742138', android: 'com.kbstar.kbbank',
+  { id: 'kb', name: 'KB국민은행', ios: '373742138', android: 'com.kbstar.kbbank',
     deeplink: { scheme: 'kbbank', path: '', params: () => ({}) } },
-  { id: 'shinhan', name: '신한은행', color: '#0046FF', ios: '357484932', android: 'com.shinhan.sbanking' },
-  { id: 'nh', name: 'NH농협은행', color: '#00A85A', ios: '1641628055', android: 'com.nonghyup.nhallonebank' },
-  { id: 'woori', name: '우리은행', color: '#0067AC', ios: '1470181651', android: 'com.wooribank.smart.npib',
+  { id: 'shinhan', name: '신한은행', ios: '357484932', android: 'com.shinhan.sbanking' },
+  { id: 'nh', name: 'NH농협은행', ios: '1641628055', android: 'com.nonghyup.nhallonebank' },
+  { id: 'woori', name: '우리은행', ios: '1470181651', android: 'com.wooribank.smart.npib',
     deeplink: { scheme: 'newsmartpib', path: '', params: () => ({}) } },
-  { id: 'hana', name: '하나은행', color: '#008C8C', ios: '6743190232', android: 'com.hanabank.oqf' },
-  { id: 'ibk', name: 'IBK기업은행', color: '#0050A0', ios: '1460543865', android: 'com.ibk.android.ionebank' },
-  { id: 'kbank', name: '케이뱅크', color: '#1E1E5A', ios: '1178872627', android: 'com.kbankwith.smartbank',
+  { id: 'hana', name: '하나은행', ios: '6743190232', android: 'com.hanabank.oqf' },
+  { id: 'ibk', name: 'IBK기업은행', ios: '1460543865', android: 'com.ibk.android.ionebank' },
+  { id: 'kbank', name: '케이뱅크', ios: '1178872627', android: 'com.kbankwith.smartbank',
     deeplink: { scheme: 'ukbanksmartbanknonloginpay', path: '', params: () => ({}) } },
 ];
 
@@ -127,7 +127,7 @@ function render() {
     btn.type = 'button';
     btn.className = 'app';
     btn.innerHTML =
-      `<span class="badge" style="background:${app.color};color:${app.fg || '#fff'}">${app.name.slice(0, 2)}</span>
+      `<span class="badge">${app.name.slice(0, 2)}</span>
        <span class="label"><b>${app.name}</b></span>`;
     btn.addEventListener('click', () => onApp(app));
     list.appendChild(btn);
