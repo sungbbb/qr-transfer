@@ -11,7 +11,7 @@
 | 케이뱅크 | `ukbanksmartbanknonloginpay://` — 앱 열기 | 같은 가이드 "케이뱅크" 행 |
 | KB국민은행 | `kbbank://` — 앱 열기 | 같은 가이드 "국민카드" 행에 있음. KB스타뱅킹 것이라는 표기는 없음(이름으로 추정) |
 | 우리은행 | `newsmartpib://` — 앱 열기 | 같은 가이드 "우리카드" 행. 패키지명 `com.wooribank.smart.npib` 와 일치해 우리WON뱅킹으로 추정 |
-| 카카오페이·신한·NH·하나·IBK | 계좌번호 복사 → 스토어 → "열기" | 출처 있는 스킴 없음 |
+| 그 외 18개 (MG더뱅킹·카카오페이·네이버페이·신한·NH·하나·IBK·NH콕뱅크·우체국·지방은행·SC·수협·신협) | 계좌번호 복사 → 스토어 → "열기" | 출처 있는 스킴 없음 |
 
 - Android 는 모두 `intent://…#Intent;scheme=…;package=…;end` 로 연다 — 앱이 없거나 스킴이 틀리면 Play 스토어로 간다.
 - iOS 는 스킴을 직접 열고, 1.8초 안에 앱으로 넘어가지 않으면 스토어 안내 시트를 띄운다.
@@ -50,6 +50,21 @@ App Store 검색 API(`itunes.apple.com/search?country=kr`)와 Google Play 상세
 | 하나원큐(신규) | 6743190232 | com.hanabank.oqf |
 | i-ONE Bank 개인 | 1460543865 | com.ibk.android.ionebank |
 | 케이뱅크 | 1178872627 | com.kbankwith.smartbank |
+| MG더뱅킹 | 425089902 | com.smg.spbs |
+| 네이버페이 | 1554807824 | com.naverfin.payapp |
+| NH콕뱅크 | 1131147442 | nh.smart.nhcok |
+| 우체국뱅킹 | 554920991 | com.epost.psf.sdsi |
+| iM뱅크 | 1067748687 | kr.co.dgb.dgbm |
+| BNK부산은행 | 1445137607 | kr.co.busanbank.mbp |
+| BNK경남은행 | 678852685 | com.knb.psb |
+| 광주은행 와뱅크 | 1576149106 | com.kjbank.asb.pbanking |
+| 전북은행 쏙뱅크 | 1547903285 | kr.co.jbbank.privatebank |
+| 제주은행 JBANK | 6443788309 | com.jejubank.smartnew |
+| SC제일은행 | 1457418899 | com.scbank.ma30 |
+| 수협 파트너뱅크 개인 | 1229985989 | com.suhyup.psmb |
+| 신협 온뱅크 | 1484456647 | kr.co.cu.onbank |
+
+아이콘(`icons/<id>.png`)은 App Store lookup API 의 `artworkUrl512` 를 128px 로 받은 공식 아이콘이다 (2026-12-31).
 
 - 하나은행: 기존 하나원큐(iOS 1362508015 / `com.kebhana.hanapush`)는 "종료 예정"으로 표시돼 신규 앱을 넣었다.
 - NH: NH스마트뱅킹도 있으나 스토어 설명상 "농협은행 대표 플랫폼"인 올원뱅크를 넣었다.

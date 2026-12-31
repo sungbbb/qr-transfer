@@ -6,29 +6,38 @@ const ACCOUNT = {
   holder: '양봉순(중도매인125번)',
 };
 
-// 앱 목록. 스토어 ID·패키지명은 2026-12-31 App Store 검색 API·Google Play 페이지로 실제 존재를 확인했다
+// 앱만 여는 스킴 (경로·파라미터 없음)
+function launch(scheme) { return { scheme, path: '', params: () => ({}) }; }
+
+// 앱 목록. 아이콘은 App Store 공식 아이콘(icons/<id>.png). 스토어 ID·패키지명은 2026-12-31 App Store 검색 API·Google Play 페이지로 실제 존재를 확인했다
 // (docs/deeplinks.md). deeplink 가 있는 앱은 앱을 바로 연다 — 스킴은 출처가 있는 것만 쓰고, 없는 앱은 스토어를 거친다.
 const APPS = [
-  {
-    id: 'toss', name: '토스',
-    ios: '839333328', android: 'viva.republica.toss',
+  { id: 'toss', name: '토스', ios: '839333328', android: 'viva.republica.toss',
     // 공식 문서 없음. 사용자 제공 후보 + 공개 예시와 형식 일치. 실기기 확인 전까지 실험적.
     deeplink: { scheme: 'supertoss', path: 'send',
-      params: () => ({ bank: ACCOUNT.bankName, accountNo: digits(ACCOUNT.accountNo), origin: 'qr' }) },
-  },
+      params: () => ({ bank: ACCOUNT.bankName, accountNo: digits(ACCOUNT.accountNo), origin: 'qr' }) } },
+  { id: 'mg', name: 'MG더뱅킹', ios: '425089902', android: 'com.smg.spbs' },
   { id: 'kakaopay', name: '카카오페이', ios: '1464496236', android: 'com.kakaopay.app' },
-  { id: 'kakaobank', name: '카카오뱅크', ios: '1258016944', android: 'com.kakaobank.channel',
-    deeplink: { scheme: 'kakaobank', path: '', params: () => ({}) } },
-  { id: 'kb', name: 'KB국민은행', ios: '373742138', android: 'com.kbstar.kbbank',
-    deeplink: { scheme: 'kbbank', path: '', params: () => ({}) } },
-  { id: 'shinhan', name: '신한은행', ios: '357484932', android: 'com.shinhan.sbanking' },
-  { id: 'nh', name: 'NH농협은행', ios: '1641628055', android: 'com.nonghyup.nhallonebank' },
-  { id: 'woori', name: '우리은행', ios: '1470181651', android: 'com.wooribank.smart.npib',
-    deeplink: { scheme: 'newsmartpib', path: '', params: () => ({}) } },
-  { id: 'hana', name: '하나은행', ios: '6743190232', android: 'com.hanabank.oqf' },
-  { id: 'ibk', name: 'IBK기업은행', ios: '1460543865', android: 'com.ibk.android.ionebank' },
-  { id: 'kbank', name: '케이뱅크', ios: '1178872627', android: 'com.kbankwith.smartbank',
-    deeplink: { scheme: 'ukbanksmartbanknonloginpay', path: '', params: () => ({}) } },
+  { id: 'kakaobank', name: '카카오뱅크', ios: '1258016944', android: 'com.kakaobank.channel', deeplink: launch('kakaobank') },
+  { id: 'naverpay', name: '네이버페이', ios: '1554807824', android: 'com.naverfin.payapp' },
+  { id: 'kb', name: 'KB국민', ios: '373742138', android: 'com.kbstar.kbbank', deeplink: launch('kbbank') },
+  { id: 'shinhan', name: '신한', ios: '357484932', android: 'com.shinhan.sbanking' },
+  { id: 'nh', name: 'NH농협', ios: '1641628055', android: 'com.nonghyup.nhallonebank' },
+  { id: 'woori', name: '우리', ios: '1470181651', android: 'com.wooribank.smart.npib', deeplink: launch('newsmartpib') },
+  { id: 'hana', name: '하나', ios: '6743190232', android: 'com.hanabank.oqf' },
+  { id: 'ibk', name: 'IBK기업', ios: '1460543865', android: 'com.ibk.android.ionebank' },
+  { id: 'kbank', name: '케이뱅크', ios: '1178872627', android: 'com.kbankwith.smartbank', deeplink: launch('ukbanksmartbanknonloginpay') },
+  { id: 'nhcok', name: 'NH콕뱅크', ios: '1131147442', android: 'nh.smart.nhcok' },
+  { id: 'post', name: '우체국', ios: '554920991', android: 'com.epost.psf.sdsi' },
+  { id: 'im', name: 'iM뱅크', ios: '1067748687', android: 'kr.co.dgb.dgbm' },
+  { id: 'busan', name: '부산', ios: '1445137607', android: 'kr.co.busanbank.mbp' },
+  { id: 'kn', name: '경남', ios: '678852685', android: 'com.knb.psb' },
+  { id: 'kj', name: '광주', ios: '1576149106', android: 'com.kjbank.asb.pbanking' },
+  { id: 'jb', name: '전북', ios: '1547903285', android: 'kr.co.jbbank.privatebank' },
+  { id: 'jeju', name: '제주', ios: '6443788309', android: 'com.jejubank.smartnew' },
+  { id: 'sc', name: 'SC제일', ios: '1457418899', android: 'com.scbank.ma30' },
+  { id: 'suhyup', name: '수협', ios: '1229985989', android: 'com.suhyup.psmb' },
+  { id: 'cu', name: '신협', ios: '1484456647', android: 'kr.co.cu.onbank' },
 ];
 
 const ua = navigator.userAgent;
@@ -127,8 +136,8 @@ function render() {
     btn.type = 'button';
     btn.className = 'app';
     btn.innerHTML =
-      `<span class="badge">${app.name.slice(0, 2)}</span>
-       <span class="label"><b>${app.name}</b></span>`;
+      `<img class="icon" src="icons/${app.id}.png" alt="" width="56" height="56" loading="lazy">
+       <span class="label">${app.name}</span>`;
     btn.addEventListener('click', () => onApp(app));
     list.appendChild(btn);
   }

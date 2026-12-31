@@ -22,12 +22,11 @@ button, .primary { font: inherit; cursor: pointer; }
 .primary:active { filter: brightness(.92); }
 .ghost { width: 100%; border: 0; background: none; padding: 14px; color: var(--sub); font-size: 15px; }
 
-.apps { display: grid; gap: 8px; }
-.app { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); text-align: left; }
+.apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: var(--card); border-radius: 16px; padding: 14px 8px; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border: 0; border-radius: 12px; background: none; color: var(--ink); }
 .app:active { background: #eef1f4; }
-.badge { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: var(--bg); color: var(--ink); }
-.label { flex: 1; display: flex; flex-direction: column; font-size: 16px; }
-.label small { color: var(--sub); font-size: 12px; font-weight: 400; margin-top: 2px; }
+.icon { width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.label { font-size: 12.5px; font-weight: 500; white-space: nowrap; letter-spacing: -.2px; }
 
 
 .sheet { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
