@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>QR 계좌이체 A5</title>
+<style>
+@page { size: A5; margin: 0; }
+html,body { margin:0; }
+body { width:148mm; height:210mm; font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:#191f28; }
+.half { height:210mm; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.half + .half { border-top:0.3mm dashed #b0b8c1; }
+h1 { font-size:13mm; margin:0 0 2mm; }
+.sub { font-size:4.8mm; color:#4e5968; margin:0 0 5mm; }
+img { width:72mm; height:72mm; image-rendering:pixelated; }
+.acct { margin-top:5mm; text-align:center; }
+.bank { font-size:5mm; color:#4e5968; }
+.no { font-size:8mm; font-weight:800; margin:1mm 0; }
+.holder { font-size:5mm; font-weight:600; }
+</style></head><body>
+<script>
+const card = `<h1>계좌이체</h1><p class="sub">휴대폰 카메라로 QR을 찍어 주세요</p><img src="qr-transfer.png" alt="QR">
+<div class="acct"><div class="bank">새마을금고</div><div class="no">3040-09-002087-6</div><div class="holder">양봉순(중도매인125번)</div></div>`;
+document.write(`<div class="half">${card}</div>`);
+</script>
+</body></html>
