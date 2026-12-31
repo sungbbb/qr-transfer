@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>QR 계좌이체 인쇄용</title>
+<style>
+@page { size: A4; margin: 0; }
+html,body { margin:0; }
+body { width:210mm; height:297mm; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:#191f28; }
+h1 { font-size:22mm; margin:0 0 4mm; letter-spacing:-0.5mm; }
+.sub { font-size:8mm; color:#4e5968; margin:0 0 12mm; }
+img { width:120mm; height:120mm; image-rendering:pixelated; }
+.acct { margin-top:12mm; text-align:center; }
+.bank { font-size:9mm; color:#4e5968; }
+.no { font-size:13mm; font-weight:800; letter-spacing:0.3mm; margin:2mm 0; }
+.holder { font-size:9mm; font-weight:600; }
+</style></head><body>
+<h1>계좌이체</h1>
+<p class="sub">휴대폰 카메라로 QR을 찍어 주세요</p>
+<img src="qr-transfer.png" alt="QR">
+<div class="acct">
+  <div class="bank">새마을금고</div>
+  <div class="no">3040-09-002087-6</div>
+  <div class="holder">양봉순(중도매인125번)</div>
+</div>
+</body></html>
